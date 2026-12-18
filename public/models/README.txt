@@ -1,0 +1,1 @@
+Generic pretrained models from @vladmandic/face-api 1.7.15 (MIT). No member descriptors or personal images are included. Only detection, tiny landmarks, and recognition weights are shipped.

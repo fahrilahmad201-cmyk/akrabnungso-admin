@@ -1,0 +1,3 @@
+import {readdirSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
+function scan(dir){for(const e of readdirSync(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory()){scan(p);continue;}if(/\.(sqlite|pem|key|env)$/.test(e.name)||['setup-code.txt','vault.key'].includes(e.name))throw Error('Private file in dist');if(/\.(js|html|json|txt)$/.test(e.name)){const s=readFileSync(p,'utf8');if(/TELEGRAM_BOT_TOKEN|TELEGRAM_WEBHOOK_SECRET|-----BEGIN .*PRIVATE KEY-----/.test(s))throw Error('Secret marker in dist');if(/http:\/\/127\.0\.0\.1:3005/.test(s))throw Error('Local API URL in production build');}}}scan('dist');console.log('Public artifact checks passed');
