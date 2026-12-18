@@ -10,7 +10,7 @@ export type Agenda={geofence?:{lat:number;lng:number;radius_m:number}|null;id:st
 
 export const API=((import.meta as unknown as {env:Record<string,string|undefined>}).env.VITE_API_URL || 'http://127.0.0.1:3005').replace(/\/$/,'');
 
-export async function request<T>(path:string,options:RequestInit={}):Promise<T>{const r=await fetch(API+path,{...options,credentials:'include',headers:{...(csrfState.value?{'X-CSRF-Token':csrfState.value}:{}),...(options.body?{'Content-Type':'application/json'}:{}),...options.headers}});if(!r.ok){const e=await r.json().catch(()=>({}));if(r.status===401&&!path.startsWith('/auth/'))window.dispatchEvent(new Event('akrab-session-expired'));throw Error(e.message||'Tidak dapat menghubungi API preview lokal.');}return r.json();}
+export async function request<T>(path:string,options:RequestInit={}):Promise<T>{const r=await fetch(API+path,{...options,credentials:'include',headers:{...(csrfState.value?{'X-CSRF-Token':csrfState.value}:{}),...(options.body?{'Content-Type':'application/json'}:{}),...options.headers}});if(!r.ok){const e=await r.json().catch(()=>({}));if(r.status===401&&!path.startsWith('/auth/'))window.dispatchEvent(new Event('akrab-session-expired'));throw Error(e.message||'Tidak dapat menghubungi server. Periksa koneksi dan gunakan alamat HTTPS.');}return r.json();}
 
 export async function download(path:string,name:string){const r=await fetch(API+path,{credentials:'include'});if(!r.ok)throw Error('Unduhan belum tersedia');const url=URL.createObjectURL(await r.blob());const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);}
 
