@@ -25,7 +25,7 @@ const canonicalHost=['akrabnungso.ahmadfahril.web.id','admin-akrabnungso.ahmadfa
 if(production&&canonicalHost&&window.location.protocol==='http:'){
  window.location.replace('https://'+window.location.host+window.location.pathname+window.location.search+window.location.hash);
 }else{
-createRoot(document.getElementById('root')!).render(<React.StrictMode><HashRouter><App/><footer style={{padding:"20px 16px",textAlign:"center",fontSize:12,lineHeight:1.8,color:"var(--muted, #64748b)"}}>Dibuat oleh Ahmad Fahril<br/>© {new Date().getFullYear()} Ahmad Fahril. Hak kekayaan intelektual atas karya website ini sepenuhnya milik Ahmad Fahril. Seluruh hak dilindungi.<br/><span style={{fontSize:11}}>Komponen pihak ketiga mengikuti lisensi masing-masing.</span></footer></HashRouter></React.StrictMode>);
+createRoot(document.getElementById('root')!).render(<React.StrictMode><HashRouter><App/><footer style={{padding:"20px 16px",textAlign:"center",fontSize:12,lineHeight:1.8,color:"var(--muted, #64748b)"}}>© {new Date().getFullYear()} Ahmad Fahril.<br/><span style={{fontSize:11}}>Komponen pihak ketiga mengikuti lisensi masing-masing.</span></footer></HashRouter></React.StrictMode>);
 
 
 
