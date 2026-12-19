@@ -4,7 +4,7 @@ let modelPromise:Promise<typeof import('@vladmandic/face-api')>|undefined;
 
 export async function faceEngine(){
 
- if(!modelPromise)modelPromise=(async()=>{const f=await import('@vladmandic/face-api');const tf=f.tf as unknown as {ready:()=>Promise<void>;setBackend:(name:string)=>Promise<boolean>};await tf.setBackend('webgl').catch(()=>tf.setBackend('cpu'));await tf.ready();await Promise.all([f.nets.tinyFaceDetector.loadFromUri('/models'),f.nets.faceLandmark68TinyNet.loadFromUri('/models'),f.nets.faceRecognitionNet.loadFromUri('/models')]);return f;})().catch(e=>{modelPromise=undefined;throw e;});
+ if(!modelPromise)modelPromise=(async()=>{const f=await import('@vladmandic/face-api');const tf=f.tf as unknown as {ready:()=>Promise<void>;setBackend:(name:string)=>Promise<boolean>};const accelerated=await tf.setBackend('webgl').catch(()=>false);if(!accelerated&&!await tf.setBackend('cpu'))throw Error('Perangkat belum mendukung pemrosesan wajah.');await tf.ready();await Promise.all([f.nets.tinyFaceDetector.loadFromUri('/models'),f.nets.faceLandmark68TinyNet.loadFromUri('/models'),f.nets.faceRecognitionNet.loadFromUri('/models')]);return f;})().catch(e=>{modelPromise=undefined;throw e;});
 
  return modelPromise;
 
