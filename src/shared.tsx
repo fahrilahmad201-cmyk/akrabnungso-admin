@@ -6,7 +6,7 @@ import {NavLink} from 'react-router-dom';
 
 import {ArrowUpRight,CalendarDays,ChevronLeft,ChevronRight,Clock3,MapPin,Moon,Sun,X,Download,ExternalLink,Leaf,Check,CalendarRange,List,Grid2X2} from 'lucide-react';
 
-export type Agenda={geofence?:{lat:number;lng:number;radius_m:number}|null;id:string;title:string;date:string;time:string;end_date?:string;end_time?:string;late_grace_minutes?:number;location:string;description:string;division:string;status:string;visibility:string;category:string;date_status:string;source:string;offset?:number;event_id?:string};
+export type Agenda={geofence?:{lat:number;lng:number;radius_m:number}|null;id:string;title:string;date:string;time:string;end_date?:string;end_time?:string;late_grace_minutes?:number;late_action?:'MARK_LATE'|'CLOSE';location:string;description:string;division:string;status:string;visibility:string;category:string;date_status:string;source:string;offset?:number;event_id?:string};
 
 export const API=((import.meta as unknown as {env:Record<string,string|undefined>}).env.VITE_API_URL || 'http://127.0.0.1:3005').replace(/\/$/,'');
 
